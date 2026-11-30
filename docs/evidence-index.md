@@ -16,7 +16,15 @@ Each proof has a short command, a bounded result and a longer case page explaini
 
 - **[Production operations](../cases/production-operations/README.md)** — anonymized summaries of monitoring-agent migration, CI/CD dependency removal, temporary capacity scaling and a RabbitMQ incident. The page states which outcomes are approximate, ongoing or intentionally not claimed.
 
-## What the first handoff contains
+## What to attach to a first handoff
+
+Keep the evidence small enough to review without opening production access:
+
+- **Linux/Docker audit:** the command output, redacted host/service identifiers, prioritized findings and explicit out-of-scope items.
+- **Backup verification:** archive name, SHA-256 source, member count, `archive_read=OK` output and any checksum failure retained as a failed result.
+- **Monitoring health check:** the target and timestamp, the success/failure result and the alert or escalation decision.
+- **n8n/API proof:** the sanitized fixture, validation output, route selected (`human-review` when applicable) and the next approval decision.
+- **Webhook lab:** test output plus the event, retry/dead-letter and reconciliation boundaries being demonstrated; never attach real provider credentials or payloads.
 
 The repository's examples map to a bounded first delivery rather than an open-ended implementation:
 

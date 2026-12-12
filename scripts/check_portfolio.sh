@@ -32,6 +32,13 @@ python scripts/check_svg_assets.py
 python scripts/check_local_links.py
 python scripts/check_html_assets.py
 bash -n cases/linux-docker-audit/audit.sh
+audit_output=$(bash cases/linux-docker-audit/audit.sh)
+for marker in '== Linux/Docker audit (read-only) ==' 'date_utc:' 'hostname:' 'listening sockets:' 'filesystem usage:' 'Docker containers:'; do
+  if ! grep -Fq "$marker" <<<"$audit_output"; then
+    echo "Linux/Docker audit output is missing: $marker" >&2
+    exit 1
+  fi
+done
 (cd cases/ecommerce-webhook-lab && docker compose config --quiet)
 
 if find . -type f \( \
